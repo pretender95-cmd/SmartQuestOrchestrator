@@ -1,0 +1,12 @@
+{
+  "name": "SmartQuestOrchestrator",
+  "author": "Pretender_UA",
+  "version": "1.0.0",
+  "minVersion": "1.131.6",
+  "supportedVersion": "1.132.6",
+  "basePackage": "dev.pretender.smartquest",
+  "features": [
+    "dev.pretender.smartquest.SmartQuestModule",
+    "dev.pretender.smartquest.SmartOrchestratorTask"
+  ]
+}

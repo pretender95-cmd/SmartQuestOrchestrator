@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.pretender.smartquest'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    // Official DarkBot API (or local DarkBot.jar during offline compilation)
+    def localDarkBot = file('D:/DarkBot/DarkBot.jar')
+    if (localDarkBot.exists()) {
+        compileOnly files(localDarkBot)
+    } else {
+        compileOnly 'com.github.darkbot-reloaded:DarkBotAPI:0.9.5'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveBaseName.set('SmartQuestOrchestrator')
+    archiveVersion.set(project.version.toString())
+}
